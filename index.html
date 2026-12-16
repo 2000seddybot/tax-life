@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#efe9df" />
+    <meta name="description" content="Tax Life — a cozy office-life and tax-learning simulation." />
+    <title>Tax Life</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark">TL</span><div><strong>Tax Life</strong><small>DAY 01 · JUNIOR TAX ASSOCIATE</small></div></div>
+        <div class="stats"><span>⏰ <b id="clock">9:00 AM</b></span><span>⭐ <b id="xp">0 XP</b></span><span>💵 <b id="pay">$0</b></span></div>
+      </header>
+      <main>
+        <section class="game-wrap">
+          <div id="game"></div>
+          <div class="mobile-controls" aria-label="Movement controls">
+            <div class="dpad">
+              <button data-dir="up" aria-label="Move up">▲</button>
+              <div><button data-dir="left" aria-label="Move left">◀</button><button data-dir="down" aria-label="Move down">▼</button><button data-dir="right" aria-label="Move right">▶</button></div>
+            </div>
+            <button id="interact" class="interact-btn">INTERACT</button>
+          </div>
+        </section>
+        <aside class="side-panel">
+          <div class="panel-heading"><div><small>YOUR WORKDAY</small><h2>Office life</h2></div><span class="status-dot">● On shift</span></div>
+          <div class="needs"><div><span>⚡ Energy</span><b id="energy-label">85%</b></div><div class="meter"><i id="energy-meter" style="width:85%"></i></div><div><span>💧 Hydration</span><b id="water-label">70%</b></div><div class="meter blue"><i id="water-meter" style="width:70%"></i></div></div>
+          <div class="objective"><small>CURRENT OBJECTIVE</small><p id="objective">Walk to your computer and start your first tax lesson.</p></div>
+          <div class="task-list"><small>TODAY'S CHECKLIST</small><p id="task-computer">○ Complete your first lesson</p><p id="task-client">○ Help your first client</p><p id="task-break">○ Take a proper break</p></div>
+          <div class="tip"><b>💡 Tip</b><p>Walk near an object and press INTERACT. On desktop, use WASD or arrow keys and press E.</p></div>
+          <button id="reset" class="reset-btn">Restart day</button>
+        </aside>
+      </main>
+      <footer>Tax Life is a fictional learning simulation. Tax rules and forms can change by tax year.</footer>
+    </div>
+    <div id="modal" class="modal hidden" role="dialog" aria-modal="true"><div class="modal-card"><button id="close-modal" class="close" aria-label="Close">×</button><div id="modal-content"></div></div></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
