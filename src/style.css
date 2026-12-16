@@ -50,3 +50,65 @@ body.night-mode .close{color:#c1c6cf}
 body.night-mode .desk-preview span{background:#2b323d;border-color:#46505e;color:#d4d7dc}
 @media(max-width:800px){.header-actions{gap:6px}.theme-toggle{padding:8px 9px;font-size:10px}.stats{gap:7px}}
 @media(max-width:390px){.theme-toggle{padding:7px 8px}.brand small{letter-spacing:.5px}.stats{font-size:9px}}
+
+
+
+/* v0.5 iPhone-first layout */
+html{min-height:100%;-webkit-text-size-adjust:100%}
+body{min-height:100svh;overflow-x:hidden}
+#app{min-height:100svh;display:flex;flex-direction:column}
+.topbar{gap:10px;min-width:0}
+.header-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;min-width:0}
+.stats{flex-wrap:wrap;justify-content:flex-end}
+main{width:100%}
+.game-wrap{min-width:0}
+#game{position:relative}
+#game canvas{touch-action:pan-y}
+button{touch-action:manipulation}
+.modal{padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
+.modal-card{width:min(520px,100%);max-height:calc(100svh - 32px);overscroll-behavior:contain}
+.choice,.action,.desk-btn,.reset-btn,.theme-toggle{min-height:44px}
+
+@media(max-width:800px){
+  .topbar{height:auto;min-height:66px;padding:10px 12px;align-items:center;flex-wrap:wrap}
+  .brand{gap:8px;min-width:0;flex:1 1 145px}
+  .brand-mark{width:36px;height:36px;flex:0 0 36px}
+  .brand strong{font-size:17px}
+  .brand small{font-size:8px;line-height:1.35;letter-spacing:.45px}
+  .header-actions{flex:1 1 100%;justify-content:space-between;gap:8px}
+  .theme-toggle{padding:8px 10px;font-size:10px;min-height:40px}
+  .stats{font-size:10px;gap:10px;flex-wrap:nowrap;white-space:nowrap}
+  main{display:flex;flex-direction:column;margin:10px auto;padding:0 10px;gap:12px}
+  .game-wrap{width:100%;aspect-ratio:8/5;min-height:0;height:auto;border-radius:14px;overflow:hidden}
+  #game{width:100%;height:100%;min-height:0}
+  #game canvas{display:block;width:100%!important;height:100%!important;max-height:none!important;object-fit:contain}
+  .side-panel{width:100%;padding:15px;border-radius:14px}
+  .panel-heading h2{font-size:22px}
+  .needs{padding:12px 0}
+  .objective,.task-list{padding:12px 0}
+  .objective p,.task-list p{font-size:13px}
+  .tip{font-size:12px}
+  .desk-btn,.reset-btn{font-size:12px}
+  footer{padding:4px 16px calc(16px + env(safe-area-inset-bottom));line-height:1.5}
+  .tap-hint{bottom:7px;max-width:94%;font-size:8px;white-space:normal;text-align:center}
+  .modal-card{padding:24px 18px 18px;max-height:calc(100svh - 28px)}
+  .modal-card h2{font-size:23px}
+  .modal-card p,.modal-card li{font-size:14px}
+  .choice{padding:13px;font-size:14px;min-height:48px}
+  .action{font-size:14px;min-height:48px}
+}
+@media(max-width:390px){
+  .topbar{padding-left:10px;padding-right:10px}
+  .stats{font-size:9px;gap:7px}
+  .theme-toggle{font-size:9px;padding:7px 8px}
+  .game-wrap{aspect-ratio:8/5}
+  .side-panel{padding:13px}
+}
+@media(orientation:landscape) and (max-height:500px) and (max-width:950px){
+  .topbar{min-height:48px;padding:5px 10px;flex-wrap:nowrap}
+  .header-actions{flex:0 1 auto}
+  main{display:grid;grid-template-columns:minmax(0,1fr) 220px;align-items:start}
+  .game-wrap{aspect-ratio:8/5}
+  .side-panel{padding:10px}
+  .side-panel .tip,.side-panel .task-list{display:none}
+}
