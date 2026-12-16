@@ -13,3 +13,40 @@
 .desk-status{background:#f2f0e8;border-radius:10px;padding:12px;margin:12px 0;font-size:12px;line-height:1.5}
 .modal-card .choice:disabled{opacity:.6}
 @media(max-width:800px){.tap-hint{font-size:8px;bottom:8px;padding:7px 10px;max-width:94%;text-align:center;white-space:normal}.desk-btn{min-height:44px}}
+
+
+/* v0.4 persistent night mode */
+.header-actions{display:flex;align-items:center;gap:clamp(8px,1.5vw,18px)}
+.theme-toggle{border:1px solid #ded6cb;background:#f7f3ec;color:#514b43;border-radius:999px;padding:9px 13px;font:600 11px 'DM Sans',sans-serif;white-space:nowrap;cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease}
+.theme-toggle:focus-visible{outline:3px solid #8ca6d8;outline-offset:2px}
+body,.topbar,.side-panel,.modal-card,.choice,.lesson-box,.tip,.desk-status,.desk-preview span{transition:background-color .22s ease,color .22s ease,border-color .22s ease}
+body.night-mode{background:#171a20;color:#e8e5df}
+body.night-mode .topbar{background:#20242c;border-bottom-color:#343a45}
+body.night-mode .brand small,body.night-mode .stats{color:#a9aeb8}
+body.night-mode .stats b{color:#f0eee9}
+body.night-mode .theme-toggle{background:#303642;border-color:#485160;color:#f1e7c9}
+body.night-mode .side-panel{background:#222730;border-color:#343c48;color:#e9e6df}
+body.night-mode .panel-heading small,body.night-mode .objective small,body.night-mode .task-list small{color:#a7adba}
+body.night-mode .status-dot{color:#9dc5a3}
+body.night-mode .needs{border-color:#3b4350}
+body.night-mode .meter{background:#3b424d}
+body.night-mode .objective,body.night-mode .task-list{border-color:#3b4350}
+body.night-mode .objective p,body.night-mode .task-list p{color:#c3c5cb}
+body.night-mode .tip{background:#303642;color:#eee9df}
+body.night-mode .tip p{color:#c0c4cc}
+body.night-mode .desk-btn,body.night-mode .action{background:#78927c;color:#101b14}
+body.night-mode .reset-btn{border-color:#4a5360;color:#c2c5cc}
+body.night-mode footer{color:#8e96a3}
+body.night-mode .game-wrap{background:#202630}
+body.night-mode #game canvas{filter:brightness(.72) saturate(.82) contrast(1.06)}
+body.night-mode .tap-hint{background:#252c35eF;color:#e8e9e5;border-color:#596270}
+body.night-mode .modal-card{background:#242a34;color:#ece9e2}
+body.night-mode .modal-card p,body.night-mode .modal-card li{color:#c5c8cf}
+body.night-mode .lesson-box,body.night-mode .desk-status{background:#303743;color:#ece9e2}
+body.night-mode .choice{background:#2a313c;border-color:#46505e;color:#e8e8e4}
+body.night-mode .choice.correct{background:#263b30;border-color:#659574;color:#e5f2e8}
+body.night-mode .choice.wrong{background:#432f30;border-color:#a66b68;color:#f5e8e6}
+body.night-mode .close{color:#c1c6cf}
+body.night-mode .desk-preview span{background:#2b323d;border-color:#46505e;color:#d4d7dc}
+@media(max-width:800px){.header-actions{gap:6px}.theme-toggle{padding:8px 9px;font-size:10px}.stats{gap:7px}}
+@media(max-width:390px){.theme-toggle{padding:7px 8px}.brand small{letter-spacing:.5px}.stats{font-size:9px}}
