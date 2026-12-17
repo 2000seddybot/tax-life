@@ -83,6 +83,20 @@ class Office extends Phaser.Scene{
   document.querySelectorAll('[data-decor]').forEach(btn=>btn.onclick=()=>{state.deskDecor=btn.dataset.decor;state.deskClean=true;this.refreshDeskDisplay();updateHud();this.deskMenu()});
  }
  coworker(){if(state.mentor){openModal('<span class="eyebrow">TEAM CHECK-IN</span><h2>Maya, senior associate</h2><p>"You’re doing great. Remember: slow down, read every document, and verify the tax year before applying a rule."</p>');return}openModal(`<span class="eyebrow">MEET YOUR COWORKER</span><h2>Maya, senior associate</h2><p>"Welcome to the team! I can help you get comfortable with client documents. Quick question: which form commonly reports bank interest?"</p><button class="choice" data-mentor="w2">Form W-2</button><button class="choice" data-mentor="int">Form 1099-INT</button><div id="mentor-result"></div>`);document.querySelectorAll('[data-mentor]').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('[data-mentor]').forEach(b=>b.disabled=true);if(btn.dataset.mentor==='int'){btn.classList.add('correct');$('mentor-result').innerHTML='<p class="result">That’s right! 1099-INT reports interest income.</p><button class="action" id="mentor-done">Thank Maya · Earn 25 XP</button>';$('mentor-done').onclick=()=>{state.mentor=true;state.xp+=25;state.clock+=5;updateHud();closeModal()}}else{btn.classList.add('wrong');$('mentor-result').innerHTML='<p class="result">A W-2 reports wages. A 1099-INT reports interest income.</p><button class="action" id="mentor-retry">Try again</button>';$('mentor-retry').onclick=()=>this.coworker()}})}
+  curriculum(){
+  return [
+   {title:'Tax Preparation Fundamentals',category:'Foundations'},
+   {title:'Form W-2 and Wage Income',category:'Income'},
+   {title:'Interest Income · Form 1099-INT',category:'Income'},
+   {title:'Dividend Income · Form 1099-DIV',category:'Income'},
+   {title:'Filing Status',category:'Filing'},
+   {title:'Dependents',category:'Filing'},
+   {title:'Taxable Income and Deductions',category:'Calculations'},
+   {title:'Tax Credits',category:'Credits'},
+   {title:'Calculating Federal Tax',category:'Calculations'},
+   {title:'Reviewing a Tax Return',category:'Professional Practice'}
+  ];
+ }
  computer(){
  const modules=[
  {title:'Interest income',lesson:'Interest from savings accounts, CDs and money market accounts is generally taxable as ordinary income. Taxable interest is reported on Form 1040 line 2b; tax-exempt interest on line 2a. Interest is reportable even if no Form 1099-INT arrives.',qs:[
