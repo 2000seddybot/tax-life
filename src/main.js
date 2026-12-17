@@ -151,7 +151,53 @@ const modules=[
  $('tax-next').onclick=()=>{if(ok){state.taxLessons=state.taxLessons||{};if(!state.taxLessons[i]){state.taxLessons[i]=true;state.lesson=true;state.xp+=25;state.pay+=15;state.clock+=10;state.energy=Math.max(10,state.energy-3)}updateHud();this.computer()}else this.openTaxModule(modules,i)};
  });
  }
- client(){if(state.client){openModal('<span class="eyebrow">RECEPTION</span><h2>All caught up</h2><p>Your first client case is complete. Nice work!</p>');return}openModal(`<span class="eyebrow">NEW CLIENT · PRACTICE CASE</span><h2>Meet Jordan Lee</h2><p>Jordan is a fictional client visiting for a basic tax-preparation appointment. They brought a W-2 from their employer and a 1099-INT from a savings account.</p><div class="lesson-box"><b>Client documents</b><ul><li>Form W-2: wages $48,500; federal income tax withheld $4,200</li><li>Form 1099-INT: taxable interest $145</li><li>Filing status: single</li></ul></div><p><b>Your task:</b> Which document reports Jordan's bank interest?</p><button class="choice" data-client="w2">Form W-2</button><button class="choice" data-client="1099">Form 1099-INT</button><div id="client-result"></div>`);document.querySelectorAll('[data-client]').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('[data-client]').forEach(b=>b.disabled=true);if(btn.dataset.client==='1099'){btn.classList.add('correct');$('client-result').innerHTML='<p class="result">Exactly! Form 1099-INT reports interest income.</p><button class="action" id="finish-client">Finish appointment · Earn 75 XP</button>';$('finish-client').onclick=()=>{complete('client',75,55);closeModal()}}else{btn.classList.add('wrong');$('client-result').innerHTML='<p class="result">The W-2 reports wages. The 1099-INT reports interest income.</p><button class="action" id="retry-client">Try again</button>';$('retry-client').onclick=()=>this.client()}})}
+ 
+client(){
+ const cases=[
+  {title:'Jordan Lee · Bank interest',question:'Jordan earned $145 in taxable savings-account interest but did not receive Form 1099-INT. What should you do?',answers:['Ignore the income','Report the taxable interest','Report it as wages'],correct:1,explain:'Taxable interest must be reported even when the taxpayer does not receive Form 1099-INT.'},
+  {title:'Morgan · Form 1099-INT',question:'Morgan brings a Form 1099-INT showing $326 in Box 1. What income does this represent?',answers:['Wages','Dividend income','Interest income'],correct:2,explain:'Form 1099-INT reports interest income.'},
+  {title:'Taylor · Schedule B',question:'Taylor has $1,850 in taxable interest. Which schedule should you review under the course material?',answers:['Schedule A','Schedule B','Schedule C'],correct:1,explain:'The course material identifies Schedule B for interest or ordinary dividends exceeding $1,500. Verify the applicable tax-year instructions.'},
+  {title:'Alex · Dividend income',question:'Alex received taxable dividends but cannot find Form 1099-DIV. What should you do?',answers:['Ignore the dividends','Include the taxable dividends using available records','Report them as wages'],correct:1,explain:'Taxable dividends must be included even if Form 1099-DIV is missing.'},
+  {title:'Riley · Qualified dividends',question:'Riley received $900 in ordinary dividends, including $500 identified as qualified dividends. Which statement is correct?',answers:['All $900 are qualified','The $500 qualified dividends are a subset of ordinary dividends','Qualified dividends are tax-exempt'],correct:1,explain:'Qualified dividends are included within ordinary dividends and may receive preferential tax treatment if eligible.'},
+  {title:'Casey · Municipal-bond fund',question:'Casey received tax-exempt interest dividends from a municipal-bond fund. What should you review?',answers:['Only the W-2','Form 1099-DIV details and possible AMT implications','Mileage records'],correct:1,explain:'Review the applicable Form 1099-DIV information and possible alternative minimum tax implications.'},
+  {title:'Avery · Qualified-dividend thresholds',question:'Avery is preparing a 2025 return and asks whether the qualified-dividend 0% threshold is identical for every filing status. What should you explain?',answers:['Yes, it is always identical','No, it depends on filing status','It depends only on age'],correct:1,explain:'The 2025 thresholds differ by filing status. Always verify the correct tax year and applicable threshold.'}
+ ];
+ const done=state.taxLessons||{};
+ const completed=cases.map((c,i)=>done[i]?i:-1).filter(i=>i>=0);
+ const practiced=state.clientCases||{};
+ const next=completed.find(i=>!practiced[i]);
+ if(next===undefined){
+  if(!completed.length){
+   openModal('<span class="eyebrow">RECEPTION</span><h2>Your first client is waiting</h2><p>Complete a tax training lesson at your computer to unlock a matching client practice case.</p>');
+   return;
+  }
+  openModal('<span class="eyebrow">RECEPTION</span><h2>All available cases completed!</h2><p>Complete another training lesson to unlock your next client appointment.</p>');
+  return;
+ }
+ const c=cases[next];
+ openModal('<span class="eyebrow">CLIENT PRACTICE CASE '+String(next+1).padStart(2,'0')+'</span><h2>'+c.title+'</h2><p>'+c.question+'</p>'+c.answers.map((a,i)=>'<button class="choice" data-client-answer="'+i+'">'+a+'</button>').join('')+'<div id="client-result"></div>');
+ document.querySelectorAll('[data-client-answer]').forEach(btn=>btn.onclick=()=>{
+  document.querySelectorAll('[data-client-answer]').forEach(b=>b.disabled=true);
+  const correct=Number(btn.dataset.clientAnswer)===c.correct;
+  btn.classList.add(correct?'correct':'wrong');
+  $('client-result').innerHTML='<p class="result">'+(correct?'Correct! ':'Not quite. ')+c.explain+'</p><button class="action" id="finish-client">'+(correct?'Complete case · Earn 50 XP':'Review lesson')+'</button>';
+  $('finish-client').onclick=()=>{
+   if(correct){
+    state.clientCases=state.clientCases||{};
+    state.clientCases[next]=true;
+    state.client=true;
+    state.xp+=50;
+    state.pay+=35;
+    state.clock+=15;
+    updateHud();
+    closeModal();
+   }else{
+    this.client();
+   }
+  };
+ });
+}
+
  kitchen(){openModal(`<span class="eyebrow">BREAK ROOM</span><h2>Take care of yourself</h2><p>A good workday includes breaks. Choose something to recharge.</p><button class="choice" id="water">💧 Drink water · Restore hydration</button><button class="choice" id="coffee">☕ Grab coffee · Restore energy</button><button class="choice" id="lunch">🥗 Eat lunch · Restore energy + hydration</button>`);$('water').onclick=()=>{state.water=Math.min(100,state.water+25);state.clock+=5;state.break=true;updateHud();closeModal()};$('coffee').onclick=()=>{state.energy=Math.min(100,state.energy+20);state.clock+=10;state.break=true;updateHud();closeModal()};$('lunch').onclick=()=>{state.energy=Math.min(100,state.energy+30);state.water=Math.min(100,state.water+15);state.clock+=30;state.break=true;updateHud();closeModal()}}
  meeting(){openModal('<span class="eyebrow">CLIENT MEETING ROOM</span><h2>Practice makes progress</h2><p>This room will host longer client appointments and tax-return simulations in a future update. For now, your first client case is waiting at reception.</p>')}
 }
